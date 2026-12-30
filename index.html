@@ -422,21 +422,36 @@
       color: var(--text-muted);
     }
 
-    /* ── Print ── */
-    @media print {      body { background: #fff; color: #111; }
-      body::before { display: none; }
-      .print-btn { display: none; }
-      .card, .skill-item { border-color: #ccc; background: #f9f9f9; }
-      .section-line { background: #ccc; }
-      h1, h2, .exp-company, .project-title { color: #111; }
-      .header h1 span, .exp-role, .skill-label, .tag,
-      .exp-period, .section-title i, .contact-row i,
-      .lang-badge i, .edu-icon { color: #0070a0; }
-      .tag, .exp-period { background: #e0f4ff; border-color: #a0d8ef; }
-      .lang-badge, .edu-icon { background: #e0f4ff; border-color: #a0d8ef; }
-      .bio, .exp-list li, .skill-value, .project-desc, .edu-sub,
-      .contact-row span, .contact-row a { color: #444; }
-      .wrapper { padding: 0; }
+    .footnote { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+
+    /* ── Print: 2 páginas A4 ── */
+    @page { size: A4; margin: 11mm 12mm; }
+    @media print {
+      :root {
+        --navy: #fff; --navy-card: #fff; --text: #111; --text-muted: #333;
+        --cyan: #00658f; --cyan-dim: #eaf6fc; --cyan-border: #c5dce8;
+      }
+      body { font-size: 11px; line-height: 1.45; }
+      body::before, .print-btn, .certificates, .header-badge, .divider { display: none; }
+      .wrapper { max-width: none; padding: 0; }
+      .header { margin-bottom: 12px; padding-bottom: 10px; }
+      .header h1 { font-size: 24px; }
+      .header h1 span { text-shadow: none; }
+      .header .title { margin-bottom: 8px; }
+      .section { margin-bottom: 11px; }
+      .section-title { margin-bottom: 7px; break-after: avoid; }
+      .section-title i { width: 24px; height: 24px; padding: 4px; font-size: 11px; }
+      .section-title h2 { font-size: 13px; }
+      .card { padding: 9px 12px; margin-bottom: 7px; }
+      .card, .skill-item, .edu-item { break-inside: avoid; }
+      .bio, .exp-list li, .skill-value, .project-desc { font-size: 11px; }
+      .exp-list { gap: 1px; }
+      .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .skill-item { padding: 8px; }
+      .tags { gap: 4px; margin-top: 4px; }
+      .tag { font-size: 9px; padding: 1px 7px; }
+      .edu-item { padding: 5px 0; }
+      .lang-badge { padding: 3px 12px; font-size: 11px; }
     }
 
     @media (max-width: 600px) {
@@ -451,9 +466,9 @@
 
   <!-- ══════════════ HEADER ══════════════ -->
   <header class="header">
-    <p class="header-badge">🔥 Currículum Vitae</p>
+    <p class="header-badge">Currículum Vitae</p>
     <h1>David Elias <span>Flores</span></h1>
-    <p class="title">Full Stack Developer · NestJS · React · Microservices · Event-Driven Architecture</p>
+    <p class="title">Backend Developer · NestJS · PostgreSQL · Microservices · Event-Driven Architecture</p>
     <div class="divider"></div>
     <div class="contact-row">
       <a href="mailto:davidflodo@gmail.com">
@@ -481,14 +496,10 @@
     </div>
     <div class="card">
       <p class="bio">
-        Desarrollador Full Stack construyendo aplicaciones web escalables y sistemas backend robustos.
-        Especializado en <strong style="color:var(--text)">NestJS, Node.js, PostgreSQL y React</strong>,
-        con experiencia en arquitecturas de microservicios, Event-Driven Architecture y APIs REST.
-        He trabajado en el desarrollo de plataformas educativas, e-commerce y sistemas logísticos,
-        implementando soluciones orientadas a rendimiento, seguridad y mantenibilidad siguiendo
-        principios SOLID y buenas prácticas de arquitectura.
-        Experiencia integrando servicios cloud, sistemas de autenticación avanzados, colas de eventos
-        y APIs externas.
+        Desarrollador Backend especializado en <strong style="color:var(--text)">NestJS, TypeScript y PostgreSQL</strong>,
+        con más de 4 años de experiencia en plataformas educativas, e-commerce y sistemas logísticos.
+        Diseño APIs REST, microservicios y arquitecturas orientadas a eventos con foco en seguridad,
+        rendimiento y mantenibilidad (SOLID, DDD). También desarrollo frontend con React.
       </p>
     </div>
   </section>
@@ -547,6 +558,7 @@
           <span class="tag">EDA</span>
           <span class="tag">REST APIs</span>
           <span class="tag">Azure</span>
+          <span class="tag">Azure Key Vault</span>
           <span class="tag">Docker</span>
           <span class="tag">AWS</span>
         </div>
@@ -555,6 +567,7 @@
         <p class="skill-label"><i class="fa-solid fa-shield-halved" style="margin-right:6px"></i>Seguridad & Herramientas</p>
         <div class="tags">
           <span class="tag">JWT</span>
+          <span class="tag">AES-256-GCM</span>
           <span class="tag">Bcrypt</span>
           <span class="tag">Rate Limiting</span>
           <span class="tag">RabbitMQ</span>
@@ -578,17 +591,19 @@
     <div class="card">
       <div class="exp-header">
         <span class="exp-company">El Sol Neighborhood Educational Center <span style="color:var(--text-muted);font-weight:400;font-size:12px">· Remoto</span></span>
-        <span class="exp-period">Jul 2024 – Ene 2026</span>
+        <span class="exp-period">Jul 2024 – Presente</span>
       </div>
       <p class="exp-role">Backend Developer</p>
       <ul class="exp-list">
-        <li>Arquitectura backend escalable con +50 módulos y +200 endpoints documentados con Swagger.</li>
-        <li>Sistema de autenticación multinivel con JWT, roles jerárquicos y rate limiting.</li>
-        <li>Integración completa con Moodle LMS mediante API REST y SSO.</li>
-        <li>Base de datos PostgreSQL multi-schema con 7 esquemas y +30 entidades.</li>
-        <li>Optimización de rendimiento mediante caché con Redis e implementación de auditoría con Pino Logger.</li>
-        <li>Sistema de recursos educativos con editor de contenido enriquecido y notificaciones (SendGrid, i18n).</li>
+        <li>Desarrollo del backend de CHW Learning Hub: +800 endpoints documentados con Swagger y PostgreSQL con 9 esquemas.</li>
+        <li>Instrumentos de evaluación con enlaces públicos, captura sin conexión y exportación a PDF y Excel.¹</li>
+        <li>Cifrado de respuestas sensibles con AES-256-GCM y llaves en Azure Key Vault.¹</li>
+        <li>Cursos, cuestionarios, seguimiento de programas, estadísticas y reportes en segundo plano.¹</li>
+        <li>Recurrencia y tareas programadas con zonas horarias por programa y agencia.</li>
+        <li>Autenticación global, permisos por rol, rate limiting e integración con Moodle LMS (API REST y SSO).</li>
+        <li>Más de 600 archivos de pruebas con Jest en el proyecto.</li>
       </ul>
+      <p class="footnote">¹ Desarrollado, probado y aprobado; pendiente de pasar a producción.</p>
     </div>
 
     <div class="card">
@@ -609,7 +624,7 @@
     <div class="card">
       <div class="exp-header">
         <span class="exp-company">Foccus <span style="color:var(--text-muted);font-weight:400;font-size:12px">· Remoto – Colombia</span></span>
-        <span class="exp-period">Jun 2023 – May 2024</span>
+        <span class="exp-period">Jun 2022 – Mar 2024</span>
       </div>
       <p class="exp-role">Backend Developer</p>
       <ul class="exp-list">
@@ -623,7 +638,7 @@
     <div class="card">
       <div class="exp-header">
         <span class="exp-company">Goldenpass <span style="color:var(--text-muted);font-weight:400;font-size:12px">· Remoto – Argentina</span></span>
-        <span class="exp-period">Nov 2023 – Feb 2024</span>
+        <span class="exp-period">Nov 2021 – Feb 2022</span>
       </div>
       <p class="exp-role">Fullstack Developer</p>
       <ul class="exp-list">
@@ -681,7 +696,7 @@
         <div class="edu-icon"><i class="fa-solid fa-school"></i></div>
         <div>
           <p class="edu-title">Tecnólogo Superior en Desarrollo de Software</p>
-          <p class="edu-sub">Instituto Superior Tecnológico Sudamericano · En curso</p>
+          <p class="edu-sub">Instituto Superior Tecnológico Sudamericano · En curso, finaliza en julio 2027</p>
         </div>
       </div>
       <div class="edu-item">
@@ -708,7 +723,7 @@
   </section>
 
   <!-- ══════════════ CERTIFICADOS ══════════════ -->
-  <section class="section">
+  <section class="section certificates">
     <div class="section-title">
       <i class="fa-solid fa-medal"></i>
       <h2>Certificados</h2>
